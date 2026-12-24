@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 75641,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "9f140db0af6cebfa1354068970cd544045f6b19e5768002faffa89a595e02fa4",
+      "sha256": "9f140db0af6cebfa1354068970cd544045f6b19e5768002faffa89a595e02fa4"
+    },
+    "source": {
+      "bytes": 7587,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "0c6401360c94bb9b7030e7252768212426307d29eb690d8f3310209651d44e60",
+      "sha256": "0c6401360c94bb9b7030e7252768212426307d29eb690d8f3310209651d44e60"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We give a three-case proof of the fifteen-signature criterion in Schmidt and Tura's Conjecture 8.3 (arXiv:2612.02794v1, §8, p. 19), also proved by Zixuan He (WRS-P003830-v1, 5 December 2026, Theorem 1, h=2). The same pivots classify all two-level signatures with singular distance matrix, including exactly 32 ordered signatures with two positive distance eigenvalues. For each fixed number h ≥ 2 of levels, the singular signatures form finitely many disjoint families with at most ⌊2h/3⌋ freely variable runs. This bound is sharp, and the count by order is eventually polynomial of degree ⌊2h/3⌋-1.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "8000fcd0b5cf526137f5f016fa62aeb690277f08",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/8000fcd0b5cf526137f5f016fa62aeb690277f08/D5/S3/Combinatorics/Graph/SpectralBounds/SchmidtTuraThresholdInertia.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 75641,
+      "sha256": "9f140db0af6cebfa1354068970cd544045f6b19e5768002faffa89a595e02fa4",
+      "url": "/api/v1/collected-papers/schmidt-tura-threshold-distance-inertia/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T07:07:10.000635301Z",
+    "record": "schmidt-tura-threshold-distance-inertia",
+    "repository_name": "10.5281-zenodo.25591692-singular-distance-matrices-of-threshold-graphs-and-a-direct-proof-of-he-s",
+    "source": {
+      "bytes": 7587,
+      "sha256": "0c6401360c94bb9b7030e7252768212426307d29eb690d8f3310209651d44e60",
+      "url": "/api/v1/collected-papers/schmidt-tura-threshold-distance-inertia/files/source?version=1"
+    },
+    "title": "Singular distance matrices of threshold graphs and a direct proof of He's two-level theorem on Schmidt and Tura's conjecture",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T07:07:10.000635301Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "schmidt-tura-threshold-distance-inertia"
+  }
+}

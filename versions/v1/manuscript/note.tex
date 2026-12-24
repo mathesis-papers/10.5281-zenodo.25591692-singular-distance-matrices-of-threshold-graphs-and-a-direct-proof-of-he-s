@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Singular distance matrices of threshold graphs and a direct proof of He's two-level theorem on Schmidt and Tura's conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Distance inertia; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Singular distance matrices of threshold graphs and a direct proof of He's two-level theorem on Schmidt and Tura's conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\protect\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a three-case proof of the fifteen-signature criterion in Schmidt
+and Tura's Conjecture~8.3 (arXiv:2612.02794v1, \S8, p.~19), also proved
+by Zixuan He (WRS-P003830-v1, 5 December 2026, Theorem~1, $h=2$).
+The same pivots classify all two-level signatures with singular distance
+matrix, including exactly 32 ordered signatures with two positive
+distance eigenvalues. For each fixed number $h\ge2$ of levels, the
+singular signatures form finitely many disjoint families with at most
+$\lfloor 2h/3\rfloor$ freely variable runs. This bound is sharp, and
+the count by order is eventually polynomial of degree
+$\lfloor 2h/3\rfloor-1$.
+\end{abstract}
+
+\section{The fifteen minimal signatures}
+A threshold graph starts with one vertex, recorded as a zero. Each subsequent
+zero adds a vertex adjacent to none of the earlier vertices, and each one
+adds a vertex adjacent to all of them. We consider the two-level creation
+sequence $0^a1^b0^c1^d$ with $a,b,c,d$ positive integers. Its
+\emph{signature} is $(a,b,c,d)=(t_1,s_1,t_2,s_2)$ in the notation of
+\cite[(1.1)]{ST}. The last vertex is universal, so the graph is connected.
+Write $D$ for its matrix of shortest-path distances and $i_+(M)$ for the
+number of strictly positive eigenvalues of a real symmetric matrix $M$,
+counted with multiplicity. Write $i_0(M)$ for its nullity.
+
+Schmidt and Tura \cite[\S8, Conjecture~8.3, p.~19]{ST} conjectured that
+``A connected threshold graph with two levels has at least two positive
+distance eigenvalues if and only if its signature dominates entrywise one of''
+the fifteen signatures below. They established sufficiency and tested entries
+through 22. He \cite[Theorem~1, pp.~3--4, Appendix~A.1, p.~6]{He}
+proved necessity by splitting the complement into boxes and testing
+their upper corners. We derive the list directly by eliminating an end
+of a path. The strict inequalities detect the second positive eigenvalue.
+Equality at a pivot also reveals the singular cases.
+
+\begin{theorem}\label{main}
+Let $D$ be the distance matrix of the threshold graph with word
+$0^a1^b0^c1^d$ for positive integers $a,b,c,d$. Then $D$ has at least
+two positive eigenvalues, counted with multiplicity, exactly when
+$(a,b,c,d)$ dominates one of the following tuples coordinatewise.
+\[
+\begin{array}{ccccc}
+(1,1,1,9)&(1,1,2,4)&(1,1,3,3)&(1,2,1,7)&(1,3,1,6)\\
+(1,5,1,5)&(2,1,1,5)&(3,1,1,3)&(3,3,1,1)&(4,2,1,1)\\
+(5,1,1,2)&(5,1,5,1)&(6,1,3,1)&(7,1,2,1)&(9,1,1,1).
+\end{array}
+\]
+These are exactly the minimal signatures with this property.
+\end{theorem}
+
+\section{Reduction to a path}
+Put $r=\sqrt{2}$. The two-level case of Schmidt and Tura's inertia
+formula \cite[(6.4), p.~14]{ST} is
+\begin{equation}\label{dual}
+ i_+(D)=i_+(S)-1,\quad i_0(D)=i_0(S),\quad
+ S=\begin{pmatrix}
+ a-2&r&0&0\\ r&b&r&0\\0&r&c&r\\0&0&r&d-2
+ \end{pmatrix}.
+\end{equation}
+We give a direct derivation. Let $U$ have the four run indicators as
+columns and let $H$ be diagonal with entries $2,1,2,1$ on the respective
+runs. Distinct vertices are at distance one if the later vertex is a one,
+and at distance two otherwise. Hence $D=UWU^{\mathsf T}-H$, where
+\[
+ W=\begin{pmatrix}
+ 2&1&2&1\\1&1&2&1\\2&2&2&1\\1&1&1&1
+ \end{pmatrix},\qquad
+ W^{-1}=\begin{pmatrix}
+ 1&-1&0&0\\-1&0&1&0\\0&1&0&-1\\0&0&-1&2
+ \end{pmatrix}.
+\]
+The inverse displayed here has successive elimination pivots
+$1,-1,1,1$. Thus $-W^{-1}$ has one positive eigenvalue.
+In a symmetric block matrix, eliminating a nonsingular diagonal block
+$A$ with adjacent block $B$ splits off $A$ and replaces the opposite
+block $C$ by $C-B^{\mathsf T}A^{-1}B$. Indeed, completing the square
+replaces the first variable $x$ by $x+A^{-1}By$ in the quadratic form.
+This invertible change preserves inertia.
+
+Eliminate each diagonal block in turn, starting each time with
+\[
+ \begin{pmatrix}-H&U\\ U^{\mathsf T}&-W^{-1}\end{pmatrix}.
+\]
+Eliminating $-W^{-1}$ leaves $D$. Eliminating $-H$ leaves
+$K=\operatorname{diag}(a/2,b,c/2,d)-W^{-1}$.
+For $R=\operatorname{diag}(r,1,-r,-1)$ one has $RKR=S$.
+Equating positive counts and nullities gives \eqref{dual}, since both
+eliminated blocks are invertible.
+
+\section{The last-run threshold}
+\begin{proof}[Proof of Theorem~\ref{main}]
+As in \cite[Corollary~6.7, p.~15]{ST}, reversing the signature
+reverses the rows and columns of $S$ together,
+so we may take $a\le d$. Increasing any run length adds a nonnegative
+diagonal form and preserves every positive subspace. It therefore suffices
+to find generators for $i_+(S)\ge3$ and include their reversals.
+
+\smallskip\noindent
+\textit{Case $a=1$.}
+The first three pivots are $-1$, $b+2$ and $c-2/(b+2)>0$.
+The fourth must be strictly positive, so the exact condition is
+\begin{equation}\label{one}
+ d>2+\frac{2}{c-2/(b+2)}.
+\end{equation}
+For $c\ge3$ the right side lies strictly between two and three.
+For $c=2$ it equals $3+1/(b+1)$.
+These cases give $(1,1,3,3)$ and $(1,1,2,4)$.
+For $c=1$ the condition becomes $d>4+4/b$, giving
+\[
+\begin{array}{c|cccc}
+ b & 1 & 2 & 3,4 & \ge5\\ \hline
+ \text{least }d &9&7&6&5
+\end{array}
+\]
+Taking the smallest $b$ in each column gives four more generators.
+For example, $b=4$ and $d=5$ give a zero fourth pivot when $c=1$.
+
+\smallskip\noindent
+\textit{Case $a=2$.}
+The leading block $\left(\begin{smallmatrix}0&r\\r&b\end{smallmatrix}\right)$
+has determinant $-2$ and contributes one positive eigenvalue. Its inverse
+has bottom right entry zero, so elimination leaves the trailing block
+unchanged. That block is positive definite exactly when $c(d-2)>2$.
+For $c=1,2$ or $c\ge3$, the least $d$ is respectively $5,4$ or $3$.
+Only $(2,1,1,5)$ needs to be added, since the other two ranges already
+dominate generators from $a=1$.
+
+\smallskip\noindent
+\textit{Case $a\ge3$.}
+Both end pivots are positive. Eliminating them leaves
+\begin{equation}\label{middle}
+ \begin{pmatrix}b-2/(a-2)&r\\ r&c-2/(d-2)\end{pmatrix}.
+\end{equation}
+Both diagonal entries are at least $-1$, so the value at $(1,1)$ is
+at least $2r-2>0$. This gives $(3,1,1,3)$.
+
+The seven generators from the first two cases, their reversals and the
+last symmetric generator give the displayed list. To see minimality,
+the six with $a=1$ trade an increase in $b$ or $c$ for a smaller $d$,
+and none dominates another. Among these six only $(1,1,1,9)$ has
+$b=c=1$, so none lies below $(2,1,1,5)$ or $(3,1,1,3)$.
+The latter two are incomparable. Reversal gives the same comparisons
+at the other end, and every generator with $a\le2$ has $d\ge3$,
+while its reversed group has $a\ge3$ and $d\le2$.
+\end{proof}
+
+\section{Sharp orders at two levels}
+He \cite[Theorem~3, pp.~5--6]{He} proves the general order bound in
+Schmidt and Tura's Problem~8.4 \cite[p.~19]{ST}. The two-level maximum
+also follows from their computation through order 18, their level bound,
+Theorem~\ref{main} and the order-14 example extended by monotonicity
+\cite[Proposition~6.6(a), Example~6.9(b) and Lemma~7.1, pp.~14--16]{ST}.
+Here is a direct proof without enumeration.
+
+\begin{corollary}
+For each integer $n\ge4$, among threshold graphs with word $0^a1^b0^c1^d$
+where $a,b,c,d$ are positive integers of sum $n$,
+the maximum number of positive distance eigenvalues counted with
+multiplicity is $\min\{3,\lfloor(n+4)/6\rfloor\}$.
+\end{corollary}
+
+\begin{proof}
+The all-ones vector gives a positive value for $D$, and \eqref{dual}
+gives the upper bound three. The least sum in Theorem~\ref{main} is
+eight, attained for example at $(3,1,1,3)$.
+
+Three positive eigenvalues require $S$ to be positive definite.
+Write $u=a-2$ and $v=d-2$, necessarily positive integers. The diagonal
+entries $x=b-2/u$ and $y=c-2/v$ in \eqref{middle} must be positive
+with $xy>2$. Thus
+\[
+ n-4=(u+2/u)+(v+2/v)+x+y,\qquad x+y>2\sqrt{2}.
+\]
+For a positive integer $k$, $k+2/k$ is at least three, with equality
+for $k=1,2$, and is at least $11/3$ for $k\ge3$.
+If either $u$ or $v$ is at least three then $n-4>9$.
+Otherwise $x,y$ are positive integers, so $xy>2$ forces $x+y\ge4$.
+In both cases $n\ge14$. At $(4,3,3,4)$ we have $u=v=x=y=2$,
+which gives positive definiteness. Increasing the last run preserves
+each attained lower bound, proving the formula for every order.
+\end{proof}
+
+\section{The singular signatures}
+Schmidt and Tura's determinant test \cite[Corollary~6.2, p.~13]{ST}
+decides singularity for a given signature. Dratman, Grippo, Moyano
+and Pastine \cite[Theorem~3, p.~7 and recurrence on p.~8]{DGMP}
+proved the nullity bound and exhibited $(4,1,b,2)$ and $(3,2,b,2)$
+for all $b\ge1$. These are the reversals of the two infinite families
+below. We solve the integer equation to find all remaining signatures.
+
+\begin{corollary}\label{sing}
+Let $D$ be the distance matrix of the threshold graph with word
+$0^a1^b0^c1^d$ for positive integers $a,b,c,d$, and let $i_+(D)$
+count positive eigenvalues with multiplicity.
+If $D$ is singular then its nullity is one. Up to reversal the complete list
+with $i_+(D)=1$ and $D$ singular is
+\[
+ (1,1,1,8),\quad (1,2,1,6),\quad (1,4,1,5),\quad
+ (2,b,1,4),\quad (2,b,2,3)\qquad(b\ge1).
+\]
+The singular cases with $i_+(D)=2$ are the following sixteen signatures
+and their sixteen reversals.
+\[
+\begin{array}{rrrr}
+(3,3,3,4)&(3,3,4,3)&(4,2,3,4)&(4,2,4,3)\\
+(5,1,7,4)&(5,1,8,3)&(5,2,2,6)&(6,1,5,4)\\
+(6,1,6,3)&(7,1,4,5)&(8,1,4,4)&(8,1,5,3)\\
+(9,1,3,12)&(10,1,3,8)&(12,1,3,6)&(16,1,3,5).
+\end{array}
+\]
+There are no other singular cases.
+\end{corollary}
+\begin{proof}
+The first coordinate of a null vector of $S$ determines the rest
+successively, since $r\ne0$. Thus \eqref{dual} gives nullity one in
+every singular case, and at most two positive eigenvalues of $D$.
+
+If an end is at most two, put that end first. For $a=1$ singularity
+requires equality in \eqref{one}. Only $c=1$ gives integral values,
+namely $d=4+4/b$ for $b=1,2,4$. For $a=2$ the trailing block must
+have determinant zero, or $c(d-2)=2$. In both cases $S$ has exactly
+two positive eigenvalues by the pivots above.
+
+Now take $a,d\ge3$ and use $u,v,x,y$ from the proof of Corollary~2.
+Singularity means $xy=2$. Both factors are positive since each is
+at least $-1$. The middle block has rank one and positive trace,
+giving $i_+(D)=2$. Reverse if necessary to get $0<x<\sqrt2<y$,
+where equality is impossible by rationality. Since $x=b-2/u$,
+the possibilities are
+\[
+ (b,u)=(3,1),\ (2,2),\ (2,3),\quad\text{or}\quad b=1,\ u\ge3.
+\]
+Indeed $b\le3$, and for $b=2$ the value at $u=4$ already exceeds
+$\sqrt2$. In the first two cases $y=2$, giving $v=1,2$ from
+$c=y+2/v$. In the third $y=3/2$, giving only $v=4$.
+
+For $b=1$ put $w=u-2$. Then $y=2+4/w$, so
+\[
+ m=c-2=4/w+2/v,\qquad (mw-4)(mv-2)=8.
+\]
+Here $1\le m\le6$ and both factors are positive integers.
+For $k=mw-4$ the possible $m$ divide both $k+4$ and $8/k+2$.
+Conversely every such positive divisor gives $w=(k+4)/m$ and
+$v=(8/k+2)/m$, hence a solution. For $k=1,2,4,8$ the respective
+greatest common divisors are $5,6,4,3$. Their divisors give the
+remaining $2+4+3+2=11$ signatures via $(w+4,1,m+2,v+2)$. Reversal
+interchanges $x$ and $y$, so each signature occurs just once.
+\end{proof}
+
+\section{How many run lengths can vary?}
+In $(2,b,1,4)$ the second row of the path matrix is the only row
+that depends on $b$. Its first row forces the second coordinate of
+every null vector to vanish. This explains why the entire family is
+singular. Dratman et al.\ \cite[pp.~8, 16]{DGMP}
+also construct longer examples with a free run and raise the problem
+of characterizing nullity one. The same observation gives a counting law at every fixed
+number of levels.
+
+\begin{theorem}\label{families}
+Fix an integer $h\ge2$. For a positive integral signature
+$m=(m_1,\ldots,m_{2h})$ let $D(m)$ be the distance matrix of the
+threshold graph with creation word $0^{m_1}1^{m_2}\cdots
+0^{m_{2h-1}}1^{m_{2h}}$. The signatures with singular $D(m)$ form
+a finite disjoint union of families. In each family some coordinates
+are fixed and the others range independently over all positive integers.
+The largest number of free coordinates is $\lfloor 2h/3\rfloor$.
+Consequently, for all sufficiently large $n$, the number of these
+ordered signatures with $\sum_j m_j=n$ is a polynomial in $n$ of
+degree $\lfloor 2h/3\rfloor-1$.
+\end{theorem}
+
+\begin{proof}
+Let $S(m)$ be the symmetric tridiagonal matrix with diagonal $m$
+except for a subtraction of two at each end, and with adjacent entries
+$\sqrt2$. By Schmidt and Tura \cite[(6.4), p.~14]{ST},
+$D(m)$ and $S(m)$ have equal nullity. As in the two-level case
+the first coordinate determines a null vector, so the kernel at
+a singular signature is a line. Fix a nonzero vector $z$ on this line
+and put $Z=\{j:z_j=0\}$. Changing $m$ arbitrarily on $Z$ preserves
+$S(m)z=0$ and hence the kernel line. Take all such changes as one
+family. Intersecting families have the same kernel line at a common
+point, thus the same $Z$ and the same fixed coordinates. They coincide.
+
+To prove finiteness, set all free coordinates to one in each family
+and call the resulting signature its representative. Separate these
+representatives according to the number $p$ of positive eigenvalues
+of $S(m)$. Suppose two representatives $m\le m'$ have the same $p$.
+The difference $E=S(m')-S(m)$ is diagonal and nonnegative. If a
+coordinate outside $Z$ increases, then $z^{\mathsf T}Ez>0$.
+On the sum of the positive eigenspace of $S(m)$ and its kernel,
+the form of $S(m)$ is nonnegative and vanishes only on the kernel.
+Adding $E$ makes it positive definite there, giving at least $p+1$
+positive eigenvalues, a contradiction. Hence $m'$ belongs to the
+same family as $m$, and the representatives agree. For each $p$
+this leaves an antichain, which is finite by Dickson's lemma.
+Indeed, any infinite sequence of positive integers has an infinite
+nondecreasing subsequence, by repetition or by unboundedness of
+every tail. Applying this successively to the $2h$ coordinates
+would give comparable representatives.
+
+Write $k=|Z|$. Neither endpoint can vanish, and adjacent zeros
+would propagate through the path. Two zeros at distance two would
+force the intervening coordinate to vanish by its row equation,
+since the interior diagonal is positive. Thus for $k>0$ the first
+zero has index at least two, successive indices differ by at least
+three, and the last is at most $2h-1$. This gives $3k\le2h$.
+
+To attain the bound put $K=\lfloor 2h/3\rfloor$.
+Construct a diagonal from $K+1$ consecutive blocks with one
+separator entry between each pair. Start with end blocks $(0)$
+and $K-1$ interior blocks $(1,2)$. Together with the $K$ separators
+these occupy $3K$ positions. Replace $2h-3K$ of the two end blocks
+by $(1,2)$, and choose arbitrary positive integers at the separators.
+Adding two to the outermost entries recovers an admissible signature.
+Each block has a null vector with no zero entries, namely $(1)$
+or $(\sqrt2,-1)$ for the corresponding tridiagonal block.
+Put zeros at the separators. Starting from the left, scale each
+next block vector so that the two neighbors of the separator sum
+to zero. This satisfies every row and gives exactly $K$ zeros.
+
+Finally, a family with $k>0$ free coordinates and fixed entries
+summing to $s$ contributes $\binom{n-s-1}{k-1}$ signatures when
+$n\ge s+k$, by composition into positive parts. Singletons cease
+to contribute beyond their order. The sum is eventually polynomial,
+and its top coefficient is positive by the construction.
+\end{proof}
+
+\paragraph{Formal statements.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/8000fcd0b5cf526137f5f016fa62aeb690277f08/D5/S3/Combinatorics/Graph/SpectralBounds/SchmidtTuraThresholdInertia.lean}{\texttt{SchmidtTura.two\_positive\_iff\_listed}}
+proves the equivalence in Theorem~\ref{main} for four positive natural
+run lengths. It counts distinct positive eigenvalue indices of the
+shortest-path distance matrix. Minimality at two levels, the exact
+maximum at each order, the singularity classification and
+Theorem~\ref{families} have written proofs here. For the three- and
+four-level cases of Problem~8.2 see He \cite[Theorem~1 and
+Appendices~A.2--A.3]{He}. The companion formal treatment
+\href{https://github.com/the-omega-institute/trureturing/blob/658535f17e61a9c0fb0dc57cf5ca2f39b03f1920/D5/S3/Combinatorics/Graph/SpectralBounds/SchmidtTuraProblem84.lean}{\texttt{ThresholdDistance.problem84}}
+answers Problem~8.4 affirmatively for every connected threshold graph.
+
+\begin{thebibliography}{1}
+\bibitem{ST}
+D.~R. Schmidt and F.~C. Tura,
+\emph{The inertia of the distance matrix of threshold graphs},
+1 December 2026, \href{https://arxiv.org/abs/2612.02794v1}{arXiv:2612.02794v1}.
+\bibitem{He}
+Z. He, \emph{Positive distance eigenvalues of threshold graphs: minimal
+signatures and a sharp order bound}, 5 December 2026,
+\href{https://worldresearchstate.com/research/papers/WRS-P003830/v/1/paper.pdf}{WRS-P003830-v1}.
+\bibitem{DGMP}
+E. Dratman, L.~N. Grippo, V. Moyano and A. Pastine,
+\emph{On the rank of the distance matrix of graphs}, 4 March 2022,
+\href{https://arxiv.org/abs/2203.02455v1}{arXiv:2203.02455v1}.
+\end{thebibliography}
+\medskip
+\noindent\small\copyright\ 2026 Haobo Ma and Wenlin Zhang.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
+
