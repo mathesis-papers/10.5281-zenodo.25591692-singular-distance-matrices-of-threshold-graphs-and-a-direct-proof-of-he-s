@@ -5,13 +5,15 @@
 We give a three-case proof of the fifteen-signature criterion in Schmidt and Tura's Conjecture 8.3 (arXiv:2612.02794v1, §8, p. 19), also proved by Zixuan He (WRS-P003830-v1, 5 December 2026, Theorem 1, h=2). The same pivots classify all two-level signatures with singular distance matrix, including exactly 32 ordered signatures with two positive distance eigenvalues. For each fixed number h ≥ 2 of levels, the singular signatures form finitely many disjoint families with at most ⌊2h/3⌋ freely variable runs. This bound is sharp, and the count by order is eventually polynomial of degree ⌊2h/3⌋-1.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25591693](https://doi.org/10.5281/zenodo.25591693)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25591692](https://doi.org/10.5281/zenodo.25591692)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [schmidt-tura-threshold-distance-inertia](https://mathesis-omega-research.apps.chrono-ai.fun/papers/schmidt-tura-threshold-distance-inertia?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Singular distance matrices of threshold graphs and a direct proof of He's two-level theorem on Schmidt and Tura's conjecture. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/schmidt-tura-threshold-distance-inertia?version=1
+Haobo Ma, Wenlin Zhang (2026). Singular distance matrices of threshold graphs and a direct proof of He's two-level theorem on Schmidt and Tura's conjecture. Mathesis, version 1. https://doi.org/10.5281/zenodo.25591693
 
 ## Statement progress
 
